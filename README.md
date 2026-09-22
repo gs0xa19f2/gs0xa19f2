@@ -1,71 +1,35 @@
-### [Lux](https://github.com/gs0xa19f2/Lux)
-**Персональный AI-компаньон для Яндекс Книг**
+# Sergei Gusev
 
-Агентный оркестратор на базе LLM (Function Calling / GigaChat-2), масштабирующий концепцию персонального медиа-компаньона на книжный контекст: перевод свободных запросов по настроению и эмоциям (Mood & Vibe) в структурированные медиа-рекомендации, рекапы сюжета без спойлеров, учет динамики прогресса чтения, GraphQL-аналитика и строгие защитные барьеры.
+**Software Engineer (Systems & Infrastructure)**  
+CS Student at [ITMO University](https://en.itmo.ru/) 
 
-Ключевые особенности:
-- **Agent-Orchestrator & Tool Registry**: Циклический вызов 10+ инструментов через Function Calling, соблюдение принципа Open/Closed и транзакционный откат истории контекста при сетевых сбоях.
-- **Многоуровневые Guardrails**: Входная валидация аргументов через Pydantic v2, Domain Guardrail от оффтопа, динамическая Anti-Spoiler политика и собственная подсистема Anti-Hallucination (верификация цитат по реестру проверенных сущностей и стеммингу).
-- **Organic Vector RAG & Поиск по Вайбу**: Семантический поиск на базе эмбеддера `BAAI/bge-m3` и ChromaDB с таксономией настроений и автоматическим обогащением каталога из REST/GraphQL API Яндекса.
-- **User Taste Vector**: Алгоритм формирования композитного вектора вкусов читателя с фильтрацией дубликатов активного чтения и журналом дельты прогресса (+Δ%).
-- **Performance & Тестирование**: In-Memory TTL-кэш с LRU-вытеснением (ответ 0 мс на повторные вызовы), неблокирующая асинхронная векторизация и 100% покрытие тестами (Pytest, 44 теста, Ruff Clean).
+[Telegram](https://t.me/gs0xa19f2) • [Email](mailto:gs0xa19f2@gmail.com) • [Resume / CV](./CV/CV.pdf)
 
 ---
 
-### [ITMO](https://github.com/gs0xa19f2/ITMO)
-*Коллекция проектов, выполненных в рамках обучения в университете ИТМО. Темы включают:*
-- **Kotlin**: Корутины, DSL, мультиплатформенные приложения.
-- **Операционные системы**: Планировщики процессов, управление памятью.
-- **Архитектура компьютеров**: Моделирование процессоров и низкоуровневые оптимизации.
-- **Машины Тьюринга**: Модели вычислений на основе автоматов.
-- **Биоинформатика**: Алгоритмы анализа биологических данных, работа с последовательностями ДНК и моделирование процессов.
-- **Java Advanced**: Многопоточность, работа с сетями и продвинутые концепции объектно-ориентированного программирования.
+### Featured Projects
+
+#### 1. [Picodata Runtime & Extensions](https://github.com/gs0xa19f2/Picodata)
+*Systems programming & distributed database runtime extensions (Rust).*
+- Developed an in-memory caching and external REST synchronization plugin for **Picodata DBMS**.
+- Integrated background workers with **TTL-based eviction** and strict memory lifecycle controls.
+- Implemented integration testing with `picotest` covering failure scenarios and concurrent execution.
+
+#### 2. [Lux — Agentic AI Orchestrator](https://github.com/gs0xa19f2/Lux)
+*Production-ready asynchronous orchestrator and semantic retrieval engine (Python).*
+- Built a modular agent orchestrator executing 10+ tools via LLM Function Calling with transactional context rollback on network failures.
+- Designed a multi-layered guardrail system: Pydantic v2 validation, anti-spoiler filters, and hallucination verification.
+- Implemented semantic retrieval (RAG) using `BAAI/bge-m3` embeddings, ChromaDB, and an in-memory TTL/LRU cache with **0ms repeat response latency**.
+- 100% test coverage with Pytest (44 tests, strict Ruff linting).
+
+#### 3. [ITMO University: Systems & Core CS](https://github.com/gs0xa19f2/ITMO)
+*Curated implementations of core computer science and low-level coursework.*
+- **Operating Systems**: Process scheduling algorithms, memory management, and virtualization.
+- **Computer Architecture**: Processor modeling, low-level execution pipelines, and instruction-level optimizations.
+- **Algorithms & Bio-computing**: Sequence alignment, discrete automata (Turing machines), and string algorithms.
 
 ---
 
-### [Picodata](https://github.com/gs0xa19f2/Picodata)
-**Учебные проекты для in-memory базы данных Picodata и примеры плагинов на Rust.**
-
-В репозитории реализован учебный REST-плагин `rest-countries-plugin`, который позволяет кэшировать данные о странах, получаемые из внешнего API (https://restcountries.com), и предоставляет быстрый доступ к ним через собственный HTTP endpoint. В основе работы — интеграция с Picodata через официальный SDK, обработка фоновых задач, управление TTL (автоматическое удаление устаревших записей), тестирование с помощью picotest и покрытие типовых сценариев (кеширование, истечение TTL, обработка ошибок).
-
-Ключевые особенности:
-- **Rust**: Использование современных подходов к асинхронному программированию и тестированию.
-- **Picodata Plugin API**: Работа с жизненным циклом сервиса (on_start, on_stop, on_config_change).
-- **REST API**: Обработка HTTP-запросов, кэширование, взаимодействие с внешними сервисами.
-- **TTL-очистка**: Фоновая задача по удалению устаревших данных.
-- **Тесты**: Проверка корректности кеширования, TTL и обработки ошибок.
-
----
-
-### [T1 IT Camp](https://github.com/gs0xa19f2/T1-IT-Camp)
-**Практические микросервисные проекты, выполненные в рамках летнего лагеря T1 IT Camp.**
-
-Репозиторий иллюстрирует современные архитектурные подходы в Java (Spring Boot, Kafka, микросервисы) и содержит:
-
-- **auth-service** — полнофункциональный сервис аутентификации и авторизации: поддержка JWT с ротацией секретов, хранение refresh токенов, blacklist, разграничение прав по ролям, интеграционные и unit-тесты.
-- **synthetic-human-parent** — архитектурный скелет для доменных микросервисов: обработка и валидация команд, аудит и метрики, интеграция с Kafka (audit), queue overflow/validation, использование аспектов, расширяемость.
-- **weather-kafka** — учебный сервис для работы с Apache Kafka: продьюсер/консьюмер событий о погоде, аналитика по "грибным дням", интеграция с Micrometer и демонстрация тестируемых очередей.
-- **libraryApplicationArchitecture.txt** — архитектурное описание микросервисной платформы для цифровизации библиотек: интеграционные паттерны, схема взаимодействия сервисов, CI/CD, мониторинг, резервное копирование и др.
-
-В проекте реализованы типовые паттерны enterprise-разработки: разграничение доступа по ролям, обработка событий, метрики, модульность, надежное тестирование и автоматизация CI/CD.
-
----
-
-### [Hyperskill](https://github.com/gs0xa19f2/Hyperskill)
-**A third party platform for JetBrains Academy's learning experience**
-
-Репозиторий содержит коллекцию решений и проектов, выполненных на платформе. В нем также представлены сертификаты по оконченным курсам.
-
----
-
-### [Spbu](https://github.com/gs0xa19f2/Spbu)
-Задания и проекты, выполненные во время обучения в СПбГУ. Основное направление — работа с данными и алгоритмами в Jupyter Notebook и Python.
-
----
-
-### Ссылки
-- [CV](CV/Sergei%20Gusev%20CV.pdf)  
-  _Резюме обновляется регулярно с некоторой периодичностью._
-  
-- [Рекомендательное письмо](./Рекомендательное%20письмо%20UCSD.pdf)  
-  _Письмо предоставлено профессорами **Александром С. Куликовым** (СПбГУ) и **Павлом Певзнером** (UCSD)._
+### Achievements & Credentials
+- **Letter of Recommendation**: Endorsed by **Prof. Pavel Pevzner** (UC San Diego) and **Prof. Alexander S. Kulikov** ([View Letter](./Рекомендательное%20письмо%20UCSD.pdf)).
+- **Top-30 in Yandex Algorithm Training (2025)**: Advanced competitive algorithms and data structures ([View Standings](./Результаты%20тренировок%20по%20алгоритмам%20(ноябрь%202025).xlsx)).

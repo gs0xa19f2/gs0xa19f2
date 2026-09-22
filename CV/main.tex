@@ -1,9 +1,9 @@
 %-------------------------
 % Resume in Latex
-% Author : Adapted for Sergei Gusev (gs0xa19f2)
+% Author : Sergei Gusev (gs0xa19f2)
 %------------------------
 
-\documentclass[letterpaper,12pt]{article}
+\documentclass[letterpaper,11pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -14,7 +14,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
-\usepackage[russian]{babel}
+\usepackage[english]{babel}
 \usepackage{tabularx}
 \input{glyphtounicode}
 
@@ -37,8 +37,8 @@
 \setlength{\tabcolsep}{0in}
 
 \titleformat{\section}{
-  \vspace{7pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{5pt}]
+  \vspace{-3pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-2pt}]
 
 \pdfgentounicode=1
 
@@ -53,20 +53,13 @@
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabular*}\vspace{-6pt}
 }
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.32in, label={}]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.25in, label={}]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
 
 %-------------------------------------------
 %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -74,85 +67,73 @@
 \begin{document}
 
 \begin{center}
-    {\Huge \scshape Сергей Гусев} \\[8pt]
-    {\Large \scshape Software Engineer} \\[12pt]
-    \href{mailto:greygosling6@gmail.com}{greygosling6@gmail.com} $|$ 
-    +7 920 120 6928 $|$
+    {\Huge \scshape Sergei Gusev} \\[4pt]
+    {\Large \scshape Software Engineer} \\[6pt]
+    \href{mailto:gs0xa19f2@gmail.com}{gs0xa19f2@gmail.com} $|$ 
     \href{https://github.com/gs0xa19f2}{github.com/gs0xa19f2} $|$
-    \href{https://t.me/gs0xa19f2}{@gs0xa19f2} $|$
-    \href{https://leetcode.com/gs0xa19f2}{leetcode.com/gs0xa19f2}
+    \href{https://t.me/gs0xa19f2}{Telegram: @gs0xa19f2}
 \end{center}
 
 %-----------EXPERIENCE-----------
-\section{Опыт}
+\section{Experience}
 \resumeSubHeadingListStart
 
   \resumeSubheading
-    {Picodata}{2025 -- наст.вр.}
-    {Rust-разработчик}{}
+    {Picodata}{July 2025 -- March 2026}
+    {Software Engineer (Systems / Infrastructure)}{}
     \resumeItemListStart
-        \resumeItem{\textit{Picodata — распределенная in-memory NewSQL СУБД с поддержкой плагинов на Rust }}
+        \resumeItem{\textit{Picodata is a distributed in-memory NewSQL DBMS with Raft-based consensus and plugin runtime}}
         
-        \resumeItem{\textbf{Развитие инструмента для разработки и управления плагинами Picodata}}
+        \resumeItem{\textbf{Development of Plugin Management and CLI Tooling}}
             \resumeItemListStart
-                \resumeItem{Самостоятельно реализовал ключевые улучшения, которые легли в основу релизов \textbf{2.9.0} и \textbf{3.0.0}, упростив и ускорив процессы разработки для всех команд. }
-                \resumeItem{Ключевые доработки: расширение шаблона плагина, валидация конфигураций, стандартизация именования артефактов, добавление опций для гибкой сборки, тестирования на разных версиях Picodata, гибкого применения конфигов и поддержку внешних плагинов в топологии}
+                \resumeItem{Independently delivered core features for major releases \textbf{2.9.0} and \textbf{3.0.0}, streamlining the plugin development cycle across all teams.}
+                \resumeItem{Implemented dynamic configuration validation, standardized artifact naming schemas, and added testing support across multiple Picodata versions in isolated topologies.}
             \resumeItemListEnd
 
-        \resumeItem{\textbf{Повышение совместимости в протоколе Cassandra поверх Picodata}}
+        \resumeItem{\textbf{Cassandra (CQL) Protocol Compatibility Layer}}
             \resumeItemListStart
-                \resumeItem{Устранил критические баги в парсере CQL, что позволило корректно обрабатывать запросы от нативных драйверов и сторонних инструментов.}
-                \resumeItem{Решенные проблемы включали поддержку типов данных в разном регистре, использование зарезервированных слов в качестве имен, обработку сложных запросов и поддержку совместного использования команд, согласованного с Cassandra}
+                \resumeItem{Eliminated critical parsing bugs in the CQL engine to ensure compatibility with native Cassandra drivers and third-party tools.}
+                \resumeItem{Added support for case-insensitive data types, reserved identifier handling, and standard-compliant compound query execution.}
             \resumeItemListEnd
             
-        \resumeItem{\textbf{Проектирование API в low-code платформе для Финтех-партнера}}
+        \resumeItem{\textbf{Distributed Storage API for Low-Code Fintech Platform}}
             \resumeItemListStart
-                \resumeItem{Спроектировал и реализовал новый RESTful API для усечения таблиц, заменив устаревший механизм с отдельной авторизацией после миграции на Picodata. }
-                \resumeItem{Обеспечил консистентное выполнение операции в распределенном кластере через асинхронную отправку RPC-запросов на все реплики}
+                \resumeItem{Designed and implemented a high-performance RESTful API for cluster-wide table truncation, replacing legacy permission layers.}
+                \resumeItem{Guaranteed transactional consistency across replicas via asynchronous internal RPC dispatching.}
+            \resumeItemListEnd
+
+        \resumeItem{\textbf{Fault Tolerance and Observability of Distributed Cluster}}
+            \resumeItemListStart
+                \resumeItem{Mitigated deadlock risks during automatic master failovers by implementing an asynchronous promotion mechanism in isolated fibers with strict timeout controls.}
+                \resumeItem{Developed a dynamic metrics exporter by reverse-engineering visualization API schemas and improved persistence of cluster telemetry in database spaces.}
             \resumeItemListEnd
     \resumeItemListEnd 
 
 \resumeSubHeadingListEnd
 
 %-----------SKILLS-----------
-\section{Навыки}
+\section{Skills}
  \resumeSubHeadingListStart
-    \resumeItem{\textbf{Технологии и фреймворки:} Spring Boot, Microservices, Kafka, Docker, REST, gRPC, JUnit, Mockito, Grafana, Observability, Git, Linux}
-    \resumeItem{\textbf{Языки программирования:} Rust, Kotlin, Go, C/C++, Java, Python, Bash}
-    \resumeItem{\textbf{Базы данных:} Picodata, Cassandra, MongoDB, MySQL, PostgreSQL}
-    \resumeItem{\textbf{Языки:} Русский, Английский - C1}
+    \resumeItem{\textbf{Preferred Languages:} C++, Go, Python}
+    \resumeItem{\textbf{Systems \& Architecture:} Asynchronous Programming, Distributed Systems, Fault Tolerance, Multithreading, RPC}
+    \resumeItem{\textbf{Technologies \& Tools:} Docker, Git, Grafana, Linux, Prometheus}
+    \resumeItem{\textbf{Databases:} Cassandra, PostgreSQL}
+    \resumeItem{\textbf{Languages:} English (C1: Advanced), Russian (Native)}
  \resumeSubHeadingListEnd
 
-%-----------PROJECTS-----------
-\section{Проекты}
-\resumeSubHeadingListStart
-  \resumeProjectHeading
-    {\textbf{Плагин кеширования и поиска стран для Picodata}}{}
-    \resumeItemListStart
-      \resumeItem{HTTP API с кешированием (TTL, автообновление), обработкой ошибок и интеграционными тестами}
-    \resumeItemListEnd
-
-  \resumeProjectHeading
-    {\textbf{Библиотека команд, аудита и метрик для серверного приложения}}{}
-    \resumeItemListStart
-      \resumeItem{Стартер для Spring Boot: очередь команд с приоритезацией и валидацией, AOP-аудит действий, метрики, глобальная обработка ошибок, интеграция с Kafka, unit \& integration тесты}
-    \resumeItemListEnd
-\resumeSubHeadingListEnd
-
 %-----------EDUCATION-----------
-\section{Образование}
+\section{Education}
 \resumeSubHeadingListStart
   \resumeSubheading
-    {Университет ИТМО}{} 
-    {Студент 3 курса, Компьютерные технологии: программирование и искусственный интеллект}{}
+    {ITMO University}{2023 -- 2027} 
+    {Bachelor of Science in Computer Science: Programming and Artificial Intelligence}{}
 \resumeSubHeadingListEnd
 
 %-----------ACHIEVEMENTS-----------
-\section{Достижения}
+\section{Achievements}
  \begin{itemize}[leftmargin=0.15in, label={}]
-    \item{\href{https://github.com/gs0xa19f2/gs0xa19f2/blob/main/%D0%A0%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BF%D0%B8%D1%81%D1%8C%D0%BC%D0%BE%20UCSD.pdf}{Рекомендательное письмо от профессоров \textbf{А.\,С. Куликова} (СПбГУ, ПОМИ РАН) и \textbf{П. Певзнера} (UCSD).}}
-    \item{\href{https://hyperskill.org/wrapped/year-2024/398153840?utm_source=wrapped_hs&utm_medium=social&utm_campaign=newyear_wrapped2024}{Топ 3\% студентов Hyperskill (JetBrains Academy) по итогам 2024 года.}}
-    \item{\href{https://github.com/gs0xa19f2/gs0xa19f2/blob/main/Результаты%20тренировок%20по%20алгоритмам%20(ноябрь%202025).xlsx}{Топ-30 рейтинга тренировок по алгоритмам Яндекса по итогам 2025 года.}}
+    \item{\href{https://github.com/gs0xa19f2/gs0xa19f2/blob/main/Рекомендательное%20письмо%20UCSD.pdf}{\textbf{Recommendation letter}} from Prof. Pavel Pevzner (University of California San Diego) and Prof. Alexander S. Kulikov (St. Petersburg State University / Steklov Institute of Mathematics).}
+    \item{\href{https://github.com/gs0xa19f2/gs0xa19f2/blob/main/Результаты%20тренировок%20по%20алгоритмам%20(ноябрь%202025).xlsx}{\textbf{Top 30 in the 2025 Yandex Algorithm Training:}} Ranked among top participants in algorithms and data structures competitive training.}
  \end{itemize}
 
 %-------------------------------------------
